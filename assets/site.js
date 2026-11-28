@@ -1,6 +1,17 @@
 // LAMagician service pages - shared behavior (reel lightbox + booking form).
 // Same Web3Forms setup as the homepage; adds the page the inquiry came from.
 
+// ---- Visit counting (Cloudflare Web Analytics: free, no cookies, no banner needed) ----
+// Token from https://dash.cloudflare.com/?to=/:account/web-analytics. Leave empty to turn counting off.
+const CF_ANALYTICS_TOKEN = "c21a6136e5a84ade83b0c2b65f924cae";
+(function () {
+  if (!CF_ANALYTICS_TOKEN) return;
+  const s = document.createElement("script");
+  s.type = "module";
+  s.src = "https://static.cloudflareinsights.com/beacon.min.js?token=" + encodeURIComponent(CF_ANALYTICS_TOKEN);
+  document.head.appendChild(s);
+})();
+
 (function () {
   const trigger = document.querySelectorAll("[data-reel]");
   const overlay = document.getElementById("reelOverlay");
