@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Night at the Magic Castle | Joseph Kerr</title>
+<meta name="description" content="Request a night at the Magic Castle as a guest of Joseph Kerr.">
+<!-- Guest request page for Castle hosting. Shared by link only (Instagram saved reply, texts). Kept out of search. -->
+<meta name="robots" content="noindex, nofollow">
+<link rel="canonical" href="https://www.lamagician.com/castle/">
+<meta property="og:title" content="A Night at the Magic Castle">
+<meta property="og:description" content="Tell me your group and a few nights, and I'll take it from there.">
+<meta name="theme-color" content="#111726">
+<link rel="preload" href="/assets/fonts/cormorant-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/assets/fonts/ebgaramond-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/site.css">
+<style>
+  .hero--mini{padding:4rem var(--gutter) 3rem;background:var(--jk-navy)}
+  .castle-know{max-width:640px;margin:0 auto;display:grid;gap:.6rem}
+  .castle-know li{margin:0}
+  .check{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem}
+  .check input{margin-top:.3rem}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="head">
+  <div class="head__inner">
+    <a class="head__brand" href="/" aria-label="Joseph Kerr, LA Magician home">
+      <span class="head__mono">j<b>k</b></span>
+      <span class="head__name">Joseph Kerr</span>
+    </a>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero hero--mini">
+  <div class="hero__idx hero__idx--tl" aria-hidden="true"><span>J</span><b>&hearts;</b></div>
+  <div class="hero__idx hero__idx--br" aria-hidden="true"><span>K</span><b>&hearts;</b></div>
+  <div class="hero__inner">
+    <p class="eyebrow eyebrow--gold">The Magic Castle <span class="dot--ondark">&loz;</span> Hollywood</p>
+    <h1 class="hero__title">A night at the <em>Castle.</em></h1>
+    <p class="hero__lead">The Magic Castle is a private club, so you need a member to get in. Tell me about your group and a few nights that work, and I&rsquo;ll take it from there.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section__inner">
+    <ul class="castle-know">
+      <li><span class="heart">&hearts;</span> I can bring four guests with me, with room for one more if you need it. Bigger groups pay the Castle&rsquo;s door fee for each extra person.</li>
+      <li><span class="heart">&hearts;</span> Everyone must be 21+ with ID.</li>
+      <li><span class="heart">&hearts;</span> Dress code is strict: jacket and tie for men, elegant evening wear for women. No denim or sneakers.</li>
+      <li><span class="heart">&hearts;</span> Your night is set once I send a confirmation.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="booking" id="request">
+  <div class="booking__inner">
+    <div class="booking__intro">
+      <h2 class="booking__h">Request a night</h2>
+      <p class="booking__promise"><b>I&rsquo;ll reply within a day</b> with the nights I can do.</p>
+      <div class="booking__contact">
+        <a href="tel:+17733362442">77-333-MAGIC (773-336-2442)</a><span class="dot--ondark">&loz;</span><a href="mailto:joseph@lamagician.com">joseph@lamagician.com</a>
+      </div>
+    </div>
+
+    <form class="form-card" id="castleForm">
+      <p class="hp" aria-hidden="true"><label>Leave this unchecked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
+      <div class="form-card__inner">
+        <h3>Your group</h3>
+        <div class="fgrid">
+          <div class="field"><label for="n">Your name</label><input id="n" name="name" type="text" autocomplete="name" required></div>
+          <div class="field"><label for="p">Mobile</label><input id="p" name="phone" type="tel" autocomplete="tel" required></div>
+          <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email"></div>
+          <div class="field"><label for="s">How many in your group (including you)?</label>
+            <select id="s" name="party"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>More than 5 - tell me below</option></select>
+          </div>
+          <div class="field"><label for="d1">First choice night</label><input id="d1" name="night1" type="date" required></div>
+          <div class="field"><label for="d2">Second choice</label><input id="d2" name="night2" type="date"></div>
+          <div class="field"><label for="d3">Third choice</label><input id="d3" name="night3" type="date"></div>
+          <div class="field"><label for="o">Occasion</label><input id="o" name="occasion" type="text" placeholder="Birthday, date night, visiting friends..."></div>
+          <div class="field field--full"><label for="k">How do we know each other?</label><textarea id="k" name="connection" required placeholder="We met at a party you performed at, a friend sent me, you hosted us before..."></textarea></div>
+        </div>
+        <p class="check"><input id="c21" name="over21" type="checkbox" required><label for="c21">Everyone in my group is 21 or older.</label></p>
+        <p class="check"><input id="cdc" name="dresscode" type="checkbox" required><label for="cdc">We&rsquo;ll follow the dress code.</label></p>
+        <button class="btn btn--primary btn--block" type="submit">&hearts;&nbsp; Send My Request</button>
+        <p class="form-status" id="castleStatus" role="status" aria-live="polite" hidden></p>
+        <p class="form-card__fine">Hosting is at my discretion and depends on Castle availability.</p>
+      </div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="footer">
+  <span class="footer__mono">j<b>k</b></span>
+  <p class="footer__tag">Sleight of hand &amp; wonder - Los Angeles</p>
+  <span class="footer__fine">&copy; 2026 Joseph Kerr &middot; All illusions reserved &middot; <a href="/privacy-policy.html">Privacy</a></span>
+</footer>
+
+<script>
+(function () {
+  var form = document.getElementById("castleForm");
+  var status = document.getElementById("castleStatus");
+  var btn = form.querySelector('button[type="submit"]');
+  var label = btn.innerHTML;
+  function show(kind, html) { status.className = "form-status form-status--" + kind; status.innerHTML = html; status.hidden = false; }
+  form.addEventListener("submit", async function (e) {
+    e.preventDefault();
+    var f = form.elements;
+    var name = f.name.value.trim();
+    var nights = [f.night1.value, f.night2.value, f.night3.value].filter(Boolean);
+    var payload = {
+      access_key: "0edf9ff7-16ef-4ab9-90e3-d2f0af935fc2",
+      subject: "[Castle Request] " + name + ", " + f.party.value.split(" ")[0] + " guests, " + nights[0],
+      from_name: "LAMagician Castle requests",
+      botcheck: f.botcheck.checked ? "1" : "",
+      "Name": name,
+      "Mobile": f.phone.value.trim(),
+      "Email": f.email.value.trim(),
+      "Party size": f.party.value,
+      "Nights (in order)": nights.join(", "),
+      "Occasion": f.occasion.value.trim(),
+      "How we know each other": f.connection.value.trim(),
+      "All 21+": f.over21.checked ? "yes" : "no",
+      "Dress code OK": f.dresscode.checked ? "yes" : "no",
+      "Lead source": "Castle request page"
+    };
+    if (f.email.value.trim()) payload.email = f.email.value.trim();
+    btn.disabled = true; btn.textContent = "Sending..."; status.hidden = true;
+    try {
+      var res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "Accept": "application/json" },
+        body: JSON.stringify(payload)
+      });
+      var data = await res.json().catch(function () { return {}; });
+      if (!res.ok || data.success === false) throw new Error(data.message || ("HTTP " + res.status));
+      form.reset(); btn.textContent = "Sent";
+      show("ok", "Got it! I&rsquo;ll text you within a day with the nights I can do.");
+    } catch (err) {
+      btn.disabled = false; btn.innerHTML = label;
+      show("err", "That didn&rsquo;t go through. Text me at 773-336-2442 instead.");
+    }
+  });
+})();
+</script>
+</body>
+</html>
