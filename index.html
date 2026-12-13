@@ -395,6 +395,7 @@ details .a p{margin:.4rem 0}
   </div>
 </div>
 
+<script src="/assets/ads.js"></script>
 <script>
   // Reel lightbox
   (function () {
@@ -465,9 +466,11 @@ details .a p{margin:.4rem 0}
       const f = form.elements;
       const name = f.name.value.trim();
       const contact = f.contact.value.trim();
+      const ads = window.LAMads;
+      const fromAd = !!(ads && ads.fromAd());
       const payload = {
         access_key: ACCESS_KEY,
-        subject: "New LAMagician inquiry: " + f.event_type.value +
+        subject: (fromAd ? "[Google Ads] " : "") + "New LAMagician inquiry: " + f.event_type.value +
           (f.event_date.value ? ", " + f.event_date.value : "") +
           (name ? " (" + name + ")" : ""),
         from_name: "LAMagician website",
@@ -478,8 +481,11 @@ details .a p{margin:.4rem 0}
         "Event type": f.event_type.value,
         "Venue or city": f.venue_or_city.value.trim(),
         "Guest count": f.guest_count.value,
-        "Anything else": f.details.value.trim()
+        "Anything else": f.details.value.trim(),
+        "Sent from page": "/",
+        "Lead source": fromAd ? "Google Ads" : "Website"
       };
+      if (ads) Object.assign(payload, ads.fields());
       // If they gave an email, let Reply go straight to them
       if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
       btn.disabled = true;
@@ -493,6 +499,7 @@ details .a p{margin:.4rem 0}
         });
         const data = await res.json().catch(() => ({}));
         if (!res.ok || data.success === false) throw new Error(data.message || ("HTTP " + res.status));
+        if (ads) ads.convert("form");
         form.reset();
         btn.textContent = "Sent";
         show("ok", "Got it. I&rsquo;ll reply within 24 hours, usually the same day.");

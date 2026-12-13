@@ -58,9 +58,11 @@ const CF_ANALYTICS_TOKEN = "c21a6136e5a84ade83b0c2b65f924cae";
     const name = f.name.value.trim();
     const contact = f.contact.value.trim();
     const page = form.dataset.page || location.pathname;
+    const ads = window.LAMads;
+    const source = form.dataset.source || (ads && ads.fromAd() ? "Google Ads" : "");
     const payload = {
       access_key: ACCESS_KEY,
-      subject: (form.dataset.source ? "[" + form.dataset.source + "] " : "") +
+      subject: (source ? "[" + source + "] " : "") +
         "New LAMagician inquiry: " + f.event_type.value +
         (f.event_date.value ? ", " + f.event_date.value : "") +
         (name ? " (" + name + ")" : ""),
@@ -74,8 +76,9 @@ const CF_ANALYTICS_TOKEN = "c21a6136e5a84ade83b0c2b65f924cae";
       "Guest count": f.guest_count.value,
       "Anything else": f.details.value.trim(),
       "Sent from page": page,
-      "Lead source": form.dataset.source || "Website"
+      "Lead source": source || "Website"
     };
+    if (ads) Object.assign(payload, ads.fields());
     if (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact)) payload.email = contact;
     btn.disabled = true;
     btn.textContent = "Sending...";
@@ -88,6 +91,7 @@ const CF_ANALYTICS_TOKEN = "c21a6136e5a84ade83b0c2b65f924cae";
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) throw new Error(data.message || ("HTTP " + res.status));
+      if (ads) ads.convert("form");
       form.reset();
       btn.textContent = "Sent";
       show("ok", "Got it. I&rsquo;ll reply within 24 hours, usually the same day.");
