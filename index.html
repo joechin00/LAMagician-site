@@ -286,13 +286,16 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 .cred__big .heart{font-size:var(--fs-2)}
 .cred__label{font-size:var(--fs-small);line-height:1.35;color:var(--c-ink-muted);max-width:18ch}
 .logos{margin-top:var(--space-5);display:flex;flex-direction:column;align-items:center;gap:var(--space-2)}
-.logos__row{list-style:none;display:grid;grid-template-columns:repeat(2,1fr);gap:var(--space-2);width:100%}
+.logos__row{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:var(--space-3) var(--space-2);width:100%;align-items:center}
 .logo-ph{min-height:var(--space-6);display:flex;align-items:center;justify-content:center;padding:var(--space-1);text-align:center;color:var(--c-ink-muted)}
 .logo-ph b{font-family:var(--font-display);font-size:var(--fs-0);font-weight:var(--fw-semibold);line-height:1.2}
-@media (min-width:40rem){.logos__row{grid-template-columns:repeat(3,1fr)}}
+.logo-ph img{display:block;width:auto;height:auto;max-width:100%;max-height:2.75rem;filter:grayscale(1);opacity:.72}
+.logo-ph img.is-tall{max-height:3.75rem}
+.logo-ph img.is-faint{filter:grayscale(1) brightness(.45) contrast(1.4)}
+.logo-ph img.is-heavy{max-height:2.25rem;opacity:.55}
 @media (min-width:60rem){
   .creds{grid-template-columns:repeat(4,1fr)}
-  .logos__row{grid-template-columns:repeat(6,1fr)}
+  .logos__row{grid-template-columns:repeat(9,1fr)}
 }
 
 /* ==========================================================================
@@ -591,11 +594,14 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
     <div class="logos">
       <p class="eyebrow">Clients and venues include</p>
       <ul class="logos__row">
-        <li class="logo-ph"><b>SQA Services</b></li>
+        <li class="logo-ph"><img class="is-tall" src="assets/logos/magic-castle.webp" alt="The Magic Castle" width="360" height="264" loading="lazy"></li>
+        <li class="logo-ph"><img class="is-faint" src="assets/logos/mainro.webp" alt="MainRo Supper Club" width="480" height="119" loading="lazy"></li>
+        <li class="logo-ph"><img class="is-tall" src="assets/logos/la-kings.svg" alt="LA Kings" width="960" height="640" loading="lazy"></li>
+        <li class="logo-ph"><img class="is-tall" src="assets/logos/pelican-hill.webp" alt="The Resort at Pelican Hill" width="420" height="229" loading="lazy"></li>
+        <li class="logo-ph"><img src="assets/logos/honey-birdette.svg" alt="Honey Birdette" width="664" height="151" loading="lazy"></li>
+        <li class="logo-ph"><img class="is-heavy" src="assets/logos/domino.svg" alt="Domino Record Co." width="100" height="43" loading="lazy"></li>
+        <li class="logo-ph"><img class="is-heavy" src="assets/logos/sqa-services.webp" alt="SQA Services" width="240" height="259" loading="lazy"></li>
         <li class="logo-ph"><b>Motive Creative</b></li>
-        <li class="logo-ph"><b>Domino Record Co.</b></li>
-        <li class="logo-ph"><b>Pelican Hill</b></li>
-        <li class="logo-ph"><b>Honey Birdette</b></li>
         <li class="logo-ph"><b>PortalVerse</b></li>
       </ul>
     </div>
