@@ -25,6 +25,15 @@
   }
   .check{display:flex;gap:.6rem;align-items:flex-start;font-size:.95rem}
   .check input{margin-top:.3rem}
+  .kind{border:0;margin:0 0 1.25rem;padding:0}
+  .kind legend{font-weight:600;margin-bottom:.6rem}
+  .kind__opts{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+  @media (max-width:560px){.kind__opts{grid-template-columns:1fr}}
+  .kind__opt{display:flex;gap:.6rem;align-items:flex-start;padding:.85rem 1rem;border:1.5px solid var(--jk-cream-400);border-radius:var(--radius-md);background:var(--jk-cream-50);cursor:pointer;font-size:.95rem;line-height:1.4}
+  .kind__opt input{margin-top:.3rem;accent-color:var(--jk-crimson)}
+  .kind__opt b{display:block;font-size:1.02rem}
+  .kind__opt:has(input:checked){border-color:var(--jk-crimson);box-shadow:0 0 0 1px var(--jk-crimson)}
+  .kind__opt:has(input:focus-visible){outline:2px solid var(--jk-gold-600);outline-offset:2px}
 </style>
 </head>
 <body>
@@ -47,7 +56,7 @@
   <div class="hero__inner">
     <p class="eyebrow eyebrow--gold">The Magic Castle <span class="dot--ondark">&loz;</span> Hollywood</p>
     <h1 class="hero__title">A night at the <em>Castle.</em></h1>
-    <p class="hero__lead">The Magic Castle is a private club, so you need a member to get in. Tell me about your group and a few nights that work, and I&rsquo;ll take it from there.</p>
+    <p class="hero__lead">The Magic Castle is a private club, so you need a member to get in. Come as my guests for the evening, or ask for a traditional invitation with dinner and tickets to the main show. Tell me your group and a few nights that work, and I&rsquo;ll take it from there.</p>
     <a class="btn btn--primary" href="#request">&hearts;&nbsp; Request a Night &darr;</a>
   </div>
 </section>
@@ -58,7 +67,8 @@
       <h2 class="booking__h">Request a night</h2>
       <p class="booking__promise"><b>I&rsquo;ll reply within a day</b> with the nights I can do.</p>
       <ul class="booking__points">
-        <li><span class="heart">&hearts;</span> I can bring four guests with me, with room for one more if you need it. Bigger groups pay the Castle&rsquo;s door fee for each extra person.</li>
+        <li><span class="heart">&hearts;</span> Two ways in: join me for the evening, or take a traditional invitation with a dinner reservation and tickets to the main show. Dinner and show tickets are paid by your group.</li>
+        <li><span class="heart">&hearts;</span> When you join me, I can bring four guests, with room for one more if you need it. Bigger groups pay the Castle&rsquo;s door fee for each extra person.</li>
         <li><span class="heart">&hearts;</span> Everyone must be 21+ with ID.</li>
         <li><span class="heart">&hearts;</span> Dress code is strict: jacket and tie for men, elegant evening wear for women. No denim or sneakers.</li>
         <li><span class="heart">&hearts;</span> Your night is set once I send a confirmation.</li>
@@ -71,6 +81,13 @@
     <form class="form-card" id="castleForm">
       <p class="hp" aria-hidden="true"><label>Leave this unchecked <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off"></label></p>
       <div class="form-card__inner">
+        <fieldset class="kind">
+          <legend>What kind of night?</legend>
+          <div class="kind__opts">
+            <label class="kind__opt"><input type="radio" name="kind" value="Join Joseph (hosted)" checked><span><b>Join me for the evening</b>I take you in and show you around. Bars serve food; no dining table.</span></label>
+            <label class="kind__opt"><input type="radio" name="kind" value="Traditional invitation (dinner + main show)"><span><b>Traditional invitation</b>A dinner reservation and tickets to the main show, on your own night out.</span></label>
+          </div>
+        </fieldset>
         <h3>Your group</h3>
         <div class="fgrid">
           <div class="field"><label for="n">Your name</label><input id="n" name="name" type="text" autocomplete="name" required></div>
@@ -78,7 +95,7 @@
           <div class="field"><label for="e">Email</label><input id="e" name="email" type="email" autocomplete="email"></div>
           <div class="field"><label for="s">How many in your group (including you)?</label>
             <select id="s" name="party"><option>1</option><option>2</option><option>3</option><option selected>4</option><option>5</option><option>More than 5 - tell me below</option></select>
-            <p class="field__hint">I bring four guests, with room for one more.</p>
+            <p class="field__hint" id="partyHint">I bring four guests, with room for one more.</p>
           </div>
           <div class="field"><label for="d1">First choice night</label><input id="d1" name="night1" type="date" required></div>
           <div class="field"><label for="d2">Second choice</label><input id="d2" name="night2" type="date"></div>
@@ -109,6 +126,9 @@
   var status = document.getElementById("castleStatus");
   var btn = form.querySelector('button[type="submit"]');
   var label = btn.innerHTML;
+  var hint = document.getElementById("partyHint");
+  function syncKind() { hint.hidden = !form.querySelector('input[name="kind"][value^="Join"]').checked; }
+  form.addEventListener("change", function (e) { if (e.target.name === "kind") syncKind(); });
   function show(kind, html) { status.className = "form-status form-status--" + kind; status.innerHTML = html; status.hidden = false; }
   form.addEventListener("submit", async function (e) {
     e.preventDefault();
@@ -117,9 +137,10 @@
     var nights = [f.night1.value, f.night2.value, f.night3.value].filter(Boolean);
     var payload = {
       access_key: "0edf9ff7-16ef-4ab9-90e3-d2f0af935fc2",
-      subject: "[Castle Request] " + name + ", " + f.party.value.split(" ")[0] + " guests, " + nights[0],
+      subject: "[Castle Request] " + (f.kind.value.indexOf("Traditional") === 0 ? "Dinner + Show: " : "") + name + ", " + f.party.value.split(" ")[0] + " guests, " + nights[0],
       from_name: "LAMagician Castle requests",
       botcheck: f.botcheck.checked ? "1" : "",
+      "Request type": f.kind.value,
       "Name": name,
       "Mobile": f.phone.value.trim(),
       "Email": f.email.value.trim(),
@@ -141,7 +162,7 @@
       });
       var data = await res.json().catch(function () { return {}; });
       if (!res.ok || data.success === false) throw new Error(data.message || ("HTTP " + res.status));
-      form.reset(); btn.textContent = "Sent";
+      form.reset(); syncKind(); btn.textContent = "Sent";
       show("ok", "Got it! I&rsquo;ll text you within a day with the nights I can do.");
     } catch (err) {
       btn.disabled = false; btn.innerHTML = label;
