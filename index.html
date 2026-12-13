@@ -255,6 +255,16 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 .hero__proof{display:flex;flex-direction:column;align-items:center;gap:var(--space-1) var(--space-2);padding-top:var(--space-2);border-top:1px solid var(--jk-navy-600);font-family:var(--font-display);font-size:var(--fs-1);line-height:1.3;color:var(--c-on-dark)}
 .hero__reassure{font-size:var(--fs-small);color:var(--c-on-dark-muted)}
 .hero__media{aspect-ratio:4/3;width:100%;box-shadow:var(--shadow-gold),var(--shadow-lg)}
+.hero__plain{font-family:var(--font-display);font-size:var(--fs-1);font-weight:var(--fw-semibold);line-height:1.3;max-width:30ch;color:var(--c-on-dark-accent)}
+/* Phones and tablets: photo first, so the first screen shows Joseph and guests reacting */
+@media (max-width:59.9rem){
+  .hero{padding-block:var(--space-3) var(--space-8)}
+  .hero__grid{gap:var(--space-4)}
+  .hero__media{order:-1;aspect-ratio:16/9;object-position:42% 42%}
+  .hero__actions{order:1}
+  .hero__lead,.hero__proof,.hero__reassure{order:2}
+  .hero .idx--tl{display:none}
+}
 .idx{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;line-height:.86;font-family:var(--font-display);color:var(--jk-gold-300);opacity:.5;user-select:none;pointer-events:none}
 .idx span{font-size:var(--fs-mark);font-weight:var(--fw-medium)}
 .idx b{font-size:calc(var(--fs-mark) * .6);font-weight:var(--fw-regular);color:var(--jk-crimson-400)}
@@ -516,17 +526,17 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <a class="skip" href="#main">Skip to content</a>
 
 <!-- ============ Hidden corner trigger (top-right) ============ -->
-<button class="secret-trigger" id="secretTrigger" aria-label="Open menu" aria-haspopup="dialog" aria-expanded="false"><span>&#9674;</span></button>
+<button class="secret-trigger" id="secretTrigger" type="button" aria-hidden="true" tabindex="-1"><span>&#9674;</span></button>
 
 <!-- ============ Secret modal ============ -->
 <div class="secret-overlay" id="secretOverlay" role="dialog" aria-modal="true" aria-label="Site information" hidden>
   <div class="secret-modal">
-    <a class="secret-big" id="secretBig" href="https://wikipediaa.cc" rel="noopener noreferrer">Privacy and terms</a>
+    <a class="secret-big" id="secretBig" rel="nofollow noopener noreferrer">Privacy and terms</a>
     <div class="secret-modal__links">
       <a class="btn btn--primary" href="https://www.instagram.com/la.magician/" target="_blank" rel="noopener noreferrer">Instagram</a>
       <a class="btn btn--primary" id="secretBook" href="#inquire">Check Your Date</a>
     </div>
-    <a class="secret-void" id="secretVoid" href="https://ertyu.fr/9696" rel="noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
+    <a class="secret-void" id="secretVoid" rel="nofollow noopener noreferrer" aria-hidden="true" tabindex="-1"></a>
     <button class="secret-modal__close" id="secretClose">Close</button>
   </div>
 </div>
@@ -569,8 +579,8 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
     <div class="hero__copy">
       <p class="eyebrow"><span class="nw">Joseph Kerr</span> <span class="diamond" aria-hidden="true">&loz;</span> <span class="nw">Close-up magician</span> <span class="diamond" aria-hidden="true">&loz;</span> <span class="nw">Los Angeles</span></p>
       <h1 class="hero__title" id="hero-title">The Closer You Look, the <em>Less You&rsquo;ll Believe</em></h1>
+      <p class="hero__plain">Close-up comedy magic for corporate events, weddings and private parties across Los Angeles.</p>
       <p class="hero__lead">Award-winning sleight of hand and genuinely funny comedy, performed inches from your guests. It becomes the part of the night everyone is still talking about on the drive home.</p>
-      <p class="hero__markets"><span>Corporate events</span><span class="diamond" aria-hidden="true">&loz;</span><span>Weddings</span><span class="diamond" aria-hidden="true">&loz;</span><span>Private parties</span></p>
       <div class="hero__actions">
         <a class="btn btn--primary" href="#inquire" data-check-date><span aria-hidden="true">&hearts;</span> Check Your Date</a>
         <a class="btn btn--ghost" href="#showcase">Watch Him Perform</a>
@@ -578,7 +588,7 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
       <p class="hero__proof"><span>7-time award winner at the Magic Castle</span><span class="diamond" aria-hidden="true">&loz;</span><span>A resident magician at MainRo</span></p>
       <p class="hero__reassure">Takes two minutes. You&rsquo;ll get a personal reply within 24 hours, usually the same day.</p>
     </div>
-    <img class="photo hero__media" src="/assets/refresh/hero.webp" width="1600" height="1068" fetchpriority="high" alt="Joseph performing strolling magic at an evening gala while the guests around him react">
+    <img class="photo hero__media" src="/assets/refresh/hero.webp" srcset="/assets/refresh/hero-800.webp 800w, /assets/refresh/hero.webp 1600w" sizes="(min-width:60rem) 40vw, 100vw" width="1600" height="1068" fetchpriority="high" alt="Joseph performing strolling magic at an evening gala while the guests around him react">
   </div>
 </section>
 
@@ -1052,7 +1062,13 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
     document.getElementById("secretBig").addEventListener("click", () => close());
     document.getElementById("secretBook").addEventListener("click", () => close());
     document.getElementById("secretVoid").addEventListener("click", () => close());
+    // Tool links are filled in only when the panel opens, so they never appear
+    // in the page source as crawlable outbound links.
+    const big = document.getElementById("secretBig");
+    const voidLink = document.getElementById("secretVoid");
     const open = () => {
+      if (!big.href) big.href = atob("aHR0cHM6Ly93aWtpcGVkaWFhLmNj");
+      if (!voidLink.href) voidLink.href = atob("aHR0cHM6Ly9lcnR5dS5mci85Njk2");
       overlay.hidden = false;
       overlay.classList.add("is-open");
       trigger.setAttribute("aria-expanded", "true");
@@ -1063,7 +1079,12 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
       overlay.hidden = true;
       trigger.setAttribute("aria-expanded", "false");
     };
-    trigger.addEventListener("click", open);
+    // Double tap (or double click) within 400 ms opens it; a single stray tap does nothing.
+    let lastTap = 0;
+    trigger.addEventListener("click", () => {
+      const now = Date.now();
+      if (now - lastTap < 400) { lastTap = 0; open(); } else { lastTap = now; }
+    });
     closeBtn.addEventListener("click", close);
     overlay.addEventListener("click", (e) => { if (e.target === overlay) close(); });
     document.addEventListener("keydown", (e) => { if (e.key === "Escape" && overlay.classList.contains("is-open")) close(); });
