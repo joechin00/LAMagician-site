@@ -56,7 +56,7 @@
   --c-action-hover:var(--jk-crimson-600);
   --c-action-active:var(--jk-crimson-700);
   --c-rule:var(--jk-gold);                /* decorative card trim */
-  --c-field-border:var(--jk-navy-300);    /* input edges: 3.2:1 non-text */
+  --c-field-border:var(--jk-navy-400);    /* input edges: 5.2:1 non-text (v2; navy-300 was 2.9:1) */
   --c-dark:var(--jk-navy);
   --c-on-dark:var(--jk-cream-100);        /* 15:1 */
   --c-on-dark-accent:var(--jk-gold-300);  /* 11:1 */
@@ -242,7 +242,7 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 .hero__media{aspect-ratio:4/3;width:100%;box-shadow:var(--shadow-gold),var(--shadow-lg)}
 .idx{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;line-height:.86;font-family:var(--font-display);color:var(--jk-gold-300);opacity:.5;user-select:none;pointer-events:none}
 .idx span{font-size:var(--fs-mark);font-weight:var(--fw-medium)}
-.idx b{font-size:calc(var(--fs-mark) * .6);font-weight:var(--fw-regular);color:var(--jk-crimson-400)}
+.idx b{margin-top:.45em;font-size:calc(var(--fs-mark) * .6);font-weight:var(--fw-regular);color:var(--jk-crimson-400)}
 .idx--tl{top:var(--space-2);left:var(--space-2)}
 .idx--br{bottom:var(--space-2);right:var(--space-2);transform:rotate(180deg)}
 @media (min-width:40rem){
@@ -435,12 +435,21 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 /* ==========================================================================
    MOTION (progressive: content is visible without JS)
    ========================================================================== */
-.js .reveal{opacity:0;transform:translateY(var(--rise));transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
-.js .reveal.is-in{opacity:1;transform:none}
+/* Design system v2: one authored moment per page. Sections are simply there;
+   only the hero copy settles in. */
+.js .reveal,.js .reveal.is-in{opacity:1;transform:none}
+.hero__copy{animation:hero-settle var(--dur-reveal) var(--ease-out) both}
+@keyframes hero-settle{from{opacity:0;transform:translateY(var(--rise));filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+/* Design system v2: browser surfaces carry the brand */
+::selection{background:var(--jk-crimson-600);color:var(--jk-cream-50)}
+input,textarea{caret-color:var(--jk-crimson)}
+html{scrollbar-color:var(--jk-gold-400) var(--jk-cream-100)}
+.section__head .divider{margin-top:var(--space-1)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important}
   .js .reveal{opacity:1;transform:none}
+  .hero__copy{animation:none}
   .path:hover{transform:none}
 }
 

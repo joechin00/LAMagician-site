@@ -64,7 +64,7 @@
   --c-action-hover:var(--jk-crimson-600);
   --c-action-active:var(--jk-crimson-700);
   --c-rule:var(--jk-gold);                /* decorative card trim */
-  --c-field-border:var(--jk-navy-300);    /* input edges: 3.2:1 non-text */
+  --c-field-border:var(--jk-navy-400);    /* input edges: 5.2:1 non-text (v2; navy-300 was 2.9:1) */
   --c-dark:var(--jk-navy);
   --c-on-dark:var(--jk-cream-100);        /* 15:1 */
   --c-on-dark-accent:var(--jk-gold-300);  /* 11:1 */
@@ -267,7 +267,7 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 }
 .idx{position:absolute;z-index:1;display:flex;flex-direction:column;align-items:center;line-height:.86;font-family:var(--font-display);color:var(--jk-gold-300);opacity:.5;user-select:none;pointer-events:none}
 .idx span{font-size:var(--fs-mark);font-weight:var(--fw-medium)}
-.idx b{font-size:calc(var(--fs-mark) * .6);font-weight:var(--fw-regular);color:var(--jk-crimson-400)}
+.idx b{margin-top:.45em;font-size:calc(var(--fs-mark) * .6);font-weight:var(--fw-regular);color:var(--jk-crimson-400)}
 .idx--tl{top:var(--space-2);left:var(--space-2)}
 .idx--br{bottom:var(--space-2);right:var(--space-2);transform:rotate(180deg)}
 @media (min-width:40rem){
@@ -478,12 +478,21 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 /* ==========================================================================
    MOTION (progressive: content is visible without JS)
    ========================================================================== */
-.js .reveal{opacity:0;transform:translateY(var(--rise));transition:opacity var(--dur-reveal) var(--ease-out),transform var(--dur-reveal) var(--ease-out)}
-.js .reveal.is-in{opacity:1;transform:none}
+/* Design system v2: one authored moment per page. Sections are simply there;
+   only the hero copy settles in. */
+.js .reveal,.js .reveal.is-in{opacity:1;transform:none}
+.hero__copy{animation:hero-settle var(--dur-reveal) var(--ease-out) both}
+@keyframes hero-settle{from{opacity:0;transform:translateY(var(--rise));filter:blur(2px)}to{opacity:1;transform:none;filter:none}}
+/* Design system v2: browser surfaces carry the brand */
+::selection{background:var(--jk-crimson-600);color:var(--jk-cream-50)}
+input,textarea{caret-color:var(--jk-crimson)}
+html{scrollbar-color:var(--jk-gold-400) var(--jk-cream-100)}
+.section__head .divider{margin-top:var(--space-1)}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{transition-duration:0s !important;animation-duration:0s !important}
   .js .reveal{opacity:1;transform:none}
+  .hero__copy{animation:none}
   .path:hover{transform:none}
 }
 
@@ -622,8 +631,8 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section section--alt" id="paths" aria-labelledby="paths-title">
   <div class="wrap">
     <div class="section__head reveal">
-      <p class="eyebrow">Find your event</p>
       <h2 class="h2" id="paths-title">Same Hands, Three Kinds of Night</h2>
+      <span class="divider" aria-hidden="true">&loz;</span>
       <p class="sub">A boardroom crowd, a wedding and a fiftieth birthday each need something different. Here is what I bring to each one.</p>
     </div>
     <ul class="paths">
@@ -661,7 +670,6 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section section--dark on-dark" id="feel" aria-labelledby="feel-title">
   <div class="wrap feel">
     <div class="feel__story reveal">
-      <p class="eyebrow">What it feels like</p>
       <h2 class="h2" id="feel-title">First You Laugh. Then the Floor Drops Out.</h2>
       <p class="feel__moment">A small circle of your guests, drinks in hand. A joke lands, everyone relaxes, and then the card they signed thirty seconds ago is somewhere it cannot possibly be. Someone grabs a friend from across the room: &ldquo;You have to see this guy.&rdquo;</p>
       <p>That&rsquo;s the whole idea: magic that feels like a great conversation with someone very funny, right up until it doesn&rsquo;t.</p>
@@ -696,8 +704,8 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section" id="showcase" aria-labelledby="showcase-title">
   <div class="wrap">
     <div class="section__head reveal">
-      <p class="eyebrow">See it for yourself</p>
       <h2 class="h2" id="showcase-title">Real Guests, Real Reactions</h2>
+      <span class="divider" aria-hidden="true">&loz;</span>
       <p class="sub">No actors and no camera tricks. Pick the quick look or the longer cut, then send it to whoever signs off.</p>
     </div>
     <div class="reel-switch reveal" role="group" aria-label="Choose video length">
@@ -716,7 +724,6 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
       <li><img class="photo reveal" src="/assets/refresh/g-standup.webp" width="800" height="450" loading="lazy" alt="Joseph on stage during a stand-up magic show for a corporate audience"></li>
     </ul>
     <div class="live reveal">
-      <p class="eyebrow">Rather see it in person?</p>
       <h3>Watch a Full Evening Before You Book</h3>
       <p>I&rsquo;m a resident magician at MainRo, a supper club in Hollywood, and I perform regularly at the Magic Castle. Come see the real thing in a real room. Few entertainers can offer that.</p>
       <a class="inline-link" href="#inquire" data-event="Something else" data-check-date>Ask which night to come</a>
@@ -728,8 +735,8 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section section--alt" id="reviews" aria-labelledby="reviews-title">
   <div class="wrap">
     <div class="section__head reveal">
-      <p class="eyebrow">Kind words</p>
       <h2 class="h2" id="reviews-title">From People Who Were in the Room</h2>
+      <span class="divider" aria-hidden="true">&loz;</span>
     </div>
     <div class="reviews">
       <section class="group reveal" aria-labelledby="rv-corp">
@@ -760,8 +767,8 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section" id="how" aria-labelledby="how-title">
   <div class="wrap">
     <div class="section__head reveal">
-      <p class="eyebrow">How booking works</p>
       <h2 class="h2" id="how-title">Three Steps. The Hard Part Is Choosing a Date.</h2>
+      <span class="divider" aria-hidden="true">&loz;</span>
     </div>
     <ol class="steps">
       <li class="step reveal">
@@ -794,8 +801,8 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section section--alt" id="faq" aria-labelledby="faq-title">
   <div class="wrap">
     <div class="section__head reveal">
-      <p class="eyebrow">Good questions</p>
       <h2 class="h2" id="faq-title">The Practical Stuff, Answered</h2>
+      <span class="divider" aria-hidden="true">&loz;</span>
       <p class="sub">So the only surprise at your event is the magic.</p>
     </div>
     <div class="faq">
@@ -839,7 +846,6 @@ iframe.reel--video{width:100%;border:1.5px solid var(--jk-gold-600)}
 <section class="section section--dark on-dark" id="inquire" aria-labelledby="inquire-title">
   <div class="wrap book">
     <div class="book__intro">
-      <p class="eyebrow">Check your date</p>
       <h2 class="h2" id="inquire-title">Is Your Date Still Open?</h2>
       <p>Tell me when and where, and you&rsquo;ll hear back from me personally. Not an assistant, and not a form letter.</p>
     </div>
